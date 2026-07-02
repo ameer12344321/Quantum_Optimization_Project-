@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "instance_id": "qaoa_4x4_seed123",
+  "tier": "qaoa",
+  "n_payments": 4,
+  "n_routes": 4,
+  "lambda_mode": "fixed",
+  "lambda_value": 0.02,
+  "seed": 123,
+  "generator_version": "2.0.0",
+  "created_utc": "2026-07-02T08:47:47Z"
+}

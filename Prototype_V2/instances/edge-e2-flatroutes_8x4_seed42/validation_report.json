@@ -1,0 +1,32 @@
+{
+  "instance_id": "edge-e2-flatroutes_8x4_seed42",
+  "tier": "edge",
+  "all_passed": true,
+  "checks": [
+    {
+      "check_id": "C1_C3_C8_loader_roundtrip",
+      "passed": true,
+      "detail": "dense 8x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+    },
+    {
+      "check_id": "C3b_fees_2dp",
+      "passed": true,
+      "detail": "max decimals in fees.csv = 2"
+    },
+    {
+      "check_id": "C4_edge_expectation",
+      "passed": true,
+      "detail": "E2: base_fee flat=True, jitter kept=True"
+    },
+    {
+      "check_id": "C5_auto_lambda",
+      "passed": true,
+      "detail": "lambda_value 0.08443298969072165 vs formula 0.08443298969072165 (tol 1e-9)"
+    },
+    {
+      "check_id": "C6_regen_byte_identical",
+      "passed": true,
+      "detail": "all CSVs byte-identical on regeneration"
+    }
+  ]
+}

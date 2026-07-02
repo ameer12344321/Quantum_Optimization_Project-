@@ -1,0 +1,17 @@
+{
+  "instance_id": "invalid-missingrow_4x3_seed42",
+  "tier": "invalid",
+  "all_passed": true,
+  "checks": [
+    {
+      "check_id": "R1_loader_rejects",
+      "passed": true,
+      "detail": "rejected: fees.csv: expected exactly 4 x 3 = 12 rows (dense matrix), got 11"
+    },
+    {
+      "check_id": "C6_regen_byte_identical",
+      "passed": true,
+      "detail": "all CSVs byte-identical on regeneration"
+    }
+  ]
+}

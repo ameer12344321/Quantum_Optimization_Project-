@@ -1,0 +1,7 @@
+# Quantum money-routing prototype — all present in the target environment.
+pennylane>=0.41
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.7
+# For generating the Word (.docx) technical report (src/report.py):
+python-docx>=1.1

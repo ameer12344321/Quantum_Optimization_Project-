@@ -1,0 +1,5 @@
+route_id,route_name,base_fee
+0,RouteA,0.1
+1,RouteB,3.933333333333333
+2,RouteC,4.466666666666667
+3,RouteD,5.0

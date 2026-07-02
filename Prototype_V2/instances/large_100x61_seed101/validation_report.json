@@ -1,0 +1,32 @@
+{
+  "instance_id": "large_100x61_seed101",
+  "tier": "large",
+  "all_passed": true,
+  "checks": [
+    {
+      "check_id": "C1_C3_C8_loader_roundtrip",
+      "passed": true,
+      "detail": "dense 100x61 loaded; ids contiguous; fees/volumes positive, no NaN"
+    },
+    {
+      "check_id": "C3b_fees_2dp",
+      "passed": true,
+      "detail": "max decimals in fees.csv = 2"
+    },
+    {
+      "check_id": "C4_recipe_ranges",
+      "passed": true,
+      "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+    },
+    {
+      "check_id": "C5_auto_lambda",
+      "passed": true,
+      "detail": "lambda_value 0.07464495412844036 vs formula 0.07464495412844036 (tol 1e-9)"
+    },
+    {
+      "check_id": "C6_regen_byte_identical",
+      "passed": true,
+      "detail": "all CSVs byte-identical on regeneration"
+    }
+  ]
+}

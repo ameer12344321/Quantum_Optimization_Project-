@@ -1,0 +1,1426 @@
+{
+  "n_instances": 44,
+  "n_passed": 44,
+  "n_failed": 0,
+  "failed_instances": [],
+  "reports": [
+    {
+      "instance_id": "edge-e1-uniformfees_8x4_seed42",
+      "tier": "edge",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 8x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_edge_expectation",
+          "passed": true,
+          "detail": "E1: all fees equal -> True (unique values: [2.])"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.08247422680412371 vs formula 0.08247422680412371 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "edge-e2-flatroutes_8x4_seed42",
+      "tier": "edge",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 8x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_edge_expectation",
+          "passed": true,
+          "detail": "E2: base_fee flat=True, jitter kept=True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.08443298969072165 vs formula 0.08443298969072165 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "edge-e3-volskew_8x4_seed42",
+      "tier": "edge",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 8x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_edge_expectation",
+          "passed": true,
+          "detail": "E3: exactly one volume==60 (1), rest in 1..6 (True)"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.0022203768980477226 vs formula 0.0022203768980477226 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "edge-e4-feeties_8x4_seed42",
+      "tier": "edge",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 8x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_edge_expectation",
+          "passed": true,
+          "detail": "E4: all fees at 1 dp resolution -> True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.08466494845360824 vs formula 0.08466494845360824 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "edge-e5-singlecheap_8x4_seed42",
+      "tier": "edge",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 8x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_edge_expectation",
+          "passed": true,
+          "detail": "E5: route0 all 0.10 (True), other fees >= 3.0 (True)"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.14119845360824743 vs formula 0.14119845360824743 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "edge-e6-tiny_1x1_seed42",
+      "tier": "edge",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 1x1 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_edge_expectation",
+          "passed": true,
+          "detail": "E6: tiny instance with 1x1 cells"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "fixed lambda_value = 0.02"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "edge-e6-tiny_2x2_seed42",
+      "tier": "edge",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 2x2 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_edge_expectation",
+          "passed": true,
+          "detail": "E6: tiny instance with 2x2 cells"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "fixed lambda_value = 0.02"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_4x3_seed101",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 4x3 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.23222222222222222 vs formula 0.23222222222222222 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_4x3_seed102",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 4x3 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.05334070796460177 vs formula 0.05334070796460177 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_4x3_seed103",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 4x3 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.1271276595744681 vs formula 0.1271276595744681 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_4x3_seed104",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 4x3 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.05436936936936937 vs formula 0.05436936936936937 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_4x3_seed42",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 4x3 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.08256666666666665 vs formula 0.08256666666666665 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_6x3_seed101",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 6x3 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.082 vs formula 0.082 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_6x3_seed102",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 6x3 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.046240601503759395 vs formula 0.046240601503759395 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_6x3_seed103",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 6x3 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.06017006802721087 vs formula 0.06017006802721087 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_6x3_seed104",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 6x3 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.06075757575757576 vs formula 0.06075757575757576 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_6x3_seed42",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 6x3 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.057056074766355144 vs formula 0.057056074766355144 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_8x4_seed101",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 8x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.05997242647058824 vs formula 0.05997242647058824 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_8x4_seed102",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 8x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.0712609649122807 vs formula 0.0712609649122807 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_8x4_seed103",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 8x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.08528846153846154 vs formula 0.08528846153846154 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_8x4_seed104",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 8x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.09106741573033708 vs formula 0.09106741573033708 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_8x4_seed42",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 8x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.08442010309278351 vs formula 0.08442010309278351 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_9x4_seed101",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 9x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.056390804597701155 vs formula 0.056390804597701155 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_9x4_seed102",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 9x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.05085953878406709 vs formula 0.05085953878406709 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_9x4_seed103",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 9x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.05878787878787878 vs formula 0.05878787878787878 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_9x4_seed104",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 9x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.076973544973545 vs formula 0.076973544973545 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "exact_9x4_seed42",
+      "tier": "exact",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 9x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.06298880275624463 vs formula 0.06298880275624463 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "invalid-missingrow_4x3_seed42",
+      "tier": "invalid",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "R1_loader_rejects",
+          "passed": true,
+          "detail": "rejected: fees.csv: expected exactly 4 x 3 = 12 rows (dense matrix), got 11"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "invalid-zerovolume_4x3_seed42",
+      "tier": "invalid",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "R1_loader_rejects",
+          "passed": true,
+          "detail": "rejected: payments.csv row 2: volume must be > 0, got 0.0 (payment_id 0)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "large_100x61_seed101",
+      "tier": "large",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 100x61 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.07464495412844036 vs formula 0.07464495412844036 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "large_100x61_seed102",
+      "tier": "large",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 100x61 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.08165314171122995 vs formula 0.08165314171122995 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "large_100x61_seed103",
+      "tier": "large",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 100x61 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.08671555397727272 vs formula 0.08671555397727272 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "large_100x61_seed104",
+      "tier": "large",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 100x61 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.08046319261213722 vs formula 0.08046319261213722 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "large_100x61_seed42",
+      "tier": "large",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 100x61 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.08692526766595289 vs formula 0.08692526766595289 (tol 1e-9)"
+        },
+        {
+          "check_id": "REF_appendix_b",
+          "passed": true,
+          "detail": "lambda->0.086925: True, fee range [0.7,3.3]: True, total volume 333: True"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "qaoa_4x4_seed123",
+      "tier": "qaoa",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 4x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "fixed lambda_value = 0.02"
+        },
+        {
+          "check_id": "C7_t2_qubit_cap",
+          "passed": true,
+          "detail": "N x M = 16 <= 24"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "qaoa_4x4_seed42",
+      "tier": "qaoa",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 4x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "fixed lambda_value = 0.02"
+        },
+        {
+          "check_id": "C7_t2_qubit_cap",
+          "passed": true,
+          "detail": "N x M = 16 <= 24"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "qaoa_4x4_seed7",
+      "tier": "qaoa",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 4x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "fixed lambda_value = 0.02"
+        },
+        {
+          "check_id": "C7_t2_qubit_cap",
+          "passed": true,
+          "detail": "N x M = 16 <= 24"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "qaoa_5x4_seed42",
+      "tier": "qaoa",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 5x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "fixed lambda_value = 0.02"
+        },
+        {
+          "check_id": "C7_t2_qubit_cap",
+          "passed": true,
+          "detail": "N x M = 20 <= 24"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "qaoa_6x4_seed42",
+      "tier": "qaoa",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 6x4 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "fixed lambda_value = 0.02"
+        },
+        {
+          "check_id": "C7_t2_qubit_cap",
+          "passed": true,
+          "detail": "N x M = 24 <= 24"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "small_4x3_seed42",
+      "tier": "small",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 4x3 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "fixed lambda_value = 0.02"
+        },
+        {
+          "check_id": "C7_t2_qubit_cap",
+          "passed": true,
+          "detail": "N x M = 12 <= 24"
+        },
+        {
+          "check_id": "REF_appendix_a",
+          "passed": true,
+          "detail": "Appendix A fee matrix exact=True, volumes exact=True"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "stress_200x80_seed101",
+      "tier": "stress",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 200x80 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.04960097644141351 vs formula 0.04960097644141351 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "stress_200x80_seed42",
+      "tier": "stress",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 200x80 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.05111612336209652 vs formula 0.05111612336209652 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "stress_500x100_seed101",
+      "tier": "stress",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 500x100 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.025320609972158948 vs formula 0.025320609972158948 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    },
+    {
+      "instance_id": "stress_500x100_seed42",
+      "tier": "stress",
+      "all_passed": true,
+      "checks": [
+        {
+          "check_id": "C1_C3_C8_loader_roundtrip",
+          "passed": true,
+          "detail": "dense 500x100 loaded; ids contiguous; fees/volumes positive, no NaN"
+        },
+        {
+          "check_id": "C3b_fees_2dp",
+          "passed": true,
+          "detail": "max decimals in fees.csv = 2"
+        },
+        {
+          "check_id": "C4_recipe_ranges",
+          "passed": true,
+          "detail": "fees in [0.5,3.5]: True, volumes in 1..6: True, base_fee strictly increasing: True"
+        },
+        {
+          "check_id": "C5_auto_lambda",
+          "passed": true,
+          "detail": "lambda_value 0.027381932658089244 vs formula 0.027381932658089244 (tol 1e-9)"
+        },
+        {
+          "check_id": "C6_regen_byte_identical",
+          "passed": true,
+          "detail": "all CSVs byte-identical on regeneration"
+        }
+      ]
+    }
+  ]
+}

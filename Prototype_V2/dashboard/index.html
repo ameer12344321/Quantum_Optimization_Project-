@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Money-Routing Optimizer — V2 Dashboard</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<script>
+  // Offline fallback: use a vendored copy if the CDN is unreachable.
+  if (!window.Plotly) { document.write('<script src="plotly.min.js"><\/script>'); }
+</script>
+<script src="results_data.js"></script>
+<style>
+  :root {
+    --bg: #f4f6fb; --panel: #ffffff; --ink: #1e293b; --muted: #64748b;
+    --line: #e2e8f0; --accent: #7c3aed; --good: #16a34a; --bad: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+         background: var(--bg); color: var(--ink); }
+  header { background: linear-gradient(90deg, #312e81, #6d28d9);
+           color: #fff; padding: 14px 22px; }
+  header h1 { margin: 0; font-size: 19px; font-weight: 600; }
+  header .sub { opacity: .85; font-size: 12.5px; margin-top: 3px; }
+  .chips { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+          border-radius: 999px; padding: 3px 11px; font-size: 12px; }
+  .chip b { color: #a7f3d0; }
+  .chip.warn b { color: #fecaca; }
+  .layout { display: grid; grid-template-columns: 330px 1fr; gap: 14px;
+            padding: 14px 22px; align-items: start; }
+  .panel { background: var(--panel); border: 1px solid var(--line);
+           border-radius: 10px; padding: 13px 15px; }
+  .panel h2 { margin: 0 0 9px; font-size: 13px; text-transform: uppercase;
+              letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  select { width: 100%; padding: 7px 9px; border: 1px solid var(--line);
+           border-radius: 7px; font: inherit; background: #fff; }
+  .overview { max-height: 520px; overflow-y: auto; margin-top: 11px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line);
+           white-space: nowrap; }
+  th { position: sticky; top: 0; background: var(--panel); color: var(--muted); }
+  td.num, th.num { text-align: right; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: #f1f5f9; }
+  tbody tr.sel { background: #ede9fe; }
+  .v-pass { color: var(--good); font-weight: 600; }
+  .v-review { color: var(--bad); font-weight: 600; }
+  .inst-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px;
+               margin-bottom: 12px; }
+  .inst-head h2 { margin: 0; font-size: 17px; color: var(--ink);
+                  text-transform: none; letter-spacing: 0; }
+  .badge { border-radius: 6px; padding: 2px 9px; font-size: 11.5px;
+           font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+           gap: 10px; margin-bottom: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line);
+          border-radius: 10px; padding: 10px 13px; }
+  .card .k { font-size: 11.5px; color: var(--muted); text-transform: uppercase;
+             letter-spacing: .05em; }
+  .card .v { font-size: 21px; font-weight: 650; margin-top: 2px; }
+  .card .d { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 .panel { min-width: 0; }
+  .wide { grid-column: 1 / -1; }
+  .plot { width: 100%; height: 330px; }
+  .plot.tall { height: 360px; }
+  .toggle { float: right; font-size: 12px; color: var(--muted); font-weight: 400;
+            text-transform: none; letter-spacing: 0; user-select: none; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  footer { padding: 10px 22px 22px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; }
+                               .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Quantum Money-Routing Optimizer — Prototype V2</h1>
+  <div class="sub">N payments &rarr; M routes &nbsp;|&nbsp; minimize
+    <code>&Sigma; fees + &lambda;&middot;&Sigma;<sub>r</sub> load<sub>r</sub>&sup2;</code>
+    &nbsp;|&nbsp; quantum-inspired annealing vs gate-model QAOA vs classical baselines,
+    on externally generated synthetic datasets</div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<div class="layout">
+  <div>
+    <div class="panel">
+      <h2>Instance</h2>
+      <select id="picker"></select>
+      <div class="overview">
+        <table id="overview">
+          <thead><tr><th>instance</th><th class="num">vars</th>
+            <th class="num">save&nbsp;%</th><th>verdict</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="inst-head" id="instHead"></div>
+    <div class="cards" id="cards"></div>
+    <div class="grid2">
+      <div class="panel">
+        <h2>Total cost by solver
+          <label class="toggle"><input type="checkbox" id="logToggle"> log scale</label></h2>
+        <div id="costPlot" class="plot"></div>
+        <div class="note">Bars stack fee + congestion. Dashed line = valid classical
+          lower bound (the true optimum can never be below it).</div>
+      </div>
+      <div class="panel">
+        <h2>Convergence</h2>
+        <div id="convPlot" class="plot"></div>
+        <div class="note">Annealing: best energy per sweep (bottom axis). QAOA:
+          cost-Hamiltonian expectation per COBYLA iteration (top axis).</div>
+      </div>
+      <div class="panel wide">
+        <h2>Route load distribution (volume units)</h2>
+        <div id="loadPlot" class="plot"></div>
+        <div class="note">Greedy piles volume onto the cheapest routes; the optimizer
+          pays slightly higher fees to spread load. Dashed line = perfectly balanced
+          load (total volume / M).</div>
+      </div>
+      <div class="panel" id="heatPanel">
+        <h2>Fee matrix (payments &times; routes)</h2>
+        <div id="heatPlot" class="plot tall"></div>
+      </div>
+      <div class="panel" id="histPanel">
+        <h2>QAOA sampled-solution costs</h2>
+        <div id="histPlot" class="plot tall"></div>
+        <div class="note">Distribution of total cost across feasible bitstrings sampled
+          from the optimized QAOA circuit.</div>
+      </div>
+      <div class="panel wide">
+        <h2>All instances — annealing savings vs greedy (click a bar to open)</h2>
+        <div id="crossPlot" class="plot"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer id="footer"></footer>
+
+<script>
+"use strict";
+
+const SOLVERS = [
+  { key: "annealing", label: "Annealing (quantum-inspired)", color: "#7c3aed" },
+  { key: "qaoa",      label: "QAOA (gate-model)",            color: "#0ea5e9" },
+  { key: "exact",     label: "Exact (brute force)",          color: "#16a34a" },
+  { key: "greedy",    label: "Greedy (fee-only)",            color: "#dc2626" },
+];
+const TIER_COLORS = { small: "#7c3aed", exact: "#16a34a", qaoa: "#0ea5e9",
+                      large: "#f59e0b", stress: "#dc2626", edge: "#64748b" };
+const TIER_LABELS = {
+  small: "reference demo", exact: "T1 exact-validation", qaoa: "T2 QAOA-range",
+  large: "T3 scale (6,100 vars)", stress: "T4 stress", edge: "edge case",
+};
+const PLOT_CFG = { responsive: true, displaylogo: false,
+                   modeBarButtonsToRemove: ["lasso2d", "select2d"] };
+const FONT = { family: "Segoe UI, system-ui, sans-serif", size: 12 };
+const MARGIN = { l: 55, r: 15, t: 10, b: 65 };
+
+const instances = RESULTS.instances;
+const byId = Object.fromEntries(instances.map(r => [r.instance_id, r]));
+const fromHash = decodeURIComponent(location.hash.replace(/^#/, ""));
+let current = byId[fromHash] ? fromHash
+  : byId["small_4x3_seed42"] ? "small_4x3_seed42" : instances[0].instance_id;
+
+const fmt = (x, d = 2) =>
+  (x === null || x === undefined) ? "—"
+  : Number(x).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+function tierBadge(tier) {
+  const c = TIER_COLORS[tier] || "#64748b";
+  return `<span class="badge" style="background:${c}22;color:${c}">` +
+         `${tier} · ${TIER_LABELS[tier] || tier}</span>`;
+}
+
+// ---------- header chips ----------------------------------------------------
+function renderChips() {
+  const s = RESULTS.summary;
+  const chips = [
+    `<span class="chip">exact-checkable instances matched: <b>${s.n_matched_exact}/${s.n_exact_checked}</b></span>`,
+    `<span class="chip">T3 (100&times;61) beats greedy &gt;50%: <b>${s.t3_all_beat_greedy_50 ? "YES" : "NO"}</b></span>`,
+    `<span class="chip">invalid instances rejected by loader: <b>${s.invalid_rejected}</b></span>`,
+    `<span class="chip">benchmark wall time: <b>${fmt(s.total_wall_time_s, 1)}s</b></span>`,
+    `<span class="chip">${instances.length} instances benchmarked</span>`,
+  ];
+  document.getElementById("chips").innerHTML = chips.join("");
+}
+
+// ---------- sidebar ----------------------------------------------------------
+function renderPicker() {
+  const sel = document.getElementById("picker");
+  const tiers = [...new Set(instances.map(r => r.tier))];
+  sel.innerHTML = tiers.map(t =>
+    `<optgroup label="${t} — ${TIER_LABELS[t] || ""}">` +
+    instances.filter(r => r.tier === t).map(r =>
+      `<option value="${r.instance_id}">${r.instance_id}</option>`).join("") +
+    `</optgroup>`).join("");
+  sel.value = current;
+  sel.onchange = () => select(sel.value);
+}
+
+function renderOverview() {
+  const tb = document.querySelector("#overview tbody");
+  tb.innerHTML = instances.map(r => {
+    const v = r.validation;
+    const cls = v.verdict === "PASS" ? "v-pass" : "v-review";
+    return `<tr data-id="${r.instance_id}" class="${r.instance_id === current ? "sel" : ""}">` +
+      `<td>${r.instance_id.replace(/_seed/, " s")}</td>` +
+      `<td class="num">${r.n_vars.toLocaleString()}</td>` +
+      `<td class="num">${fmt(v.savings_vs_greedy_pct, 1)}</td>` +
+      `<td class="${cls}">${v.verdict}</td></tr>`;
+  }).join("");
+  tb.querySelectorAll("tr").forEach(tr => tr.onclick = () => select(tr.dataset.id));
+}
+
+// ---------- instance header + cards ------------------------------------------
+function renderInstHead(r) {
+  const bits = [
+    `<h2>${r.instance_id}</h2>`, tierBadge(r.tier),
+    `<span class="badge" style="background:#e2e8f0;color:#334155">` +
+      `${r.n_payments} payments &times; ${r.n_routes} routes = ` +
+      `${r.n_vars.toLocaleString()} binary vars</span>`,
+    `<span class="badge" style="background:#e2e8f0;color:#334155">&lambda; = ` +
+      `${Number(r.lambda_value).toPrecision(4)} (${r.lambda_mode})</span>`,
+  ];
+  if (r.edge_case) bits.push(
+    `<span class="badge" style="background:#fef3c7;color:#92400e">${r.edge_case}</span>`);
+  Object.entries(r.acceptance || {}).forEach(([k, ok]) => bits.push(
+    `<span class="badge" style="background:${ok ? "#dcfce7" : "#fee2e2"};` +
+    `color:${ok ? "#166534" : "#991b1b"}">${ok ? "✓" : "✗"} ${k.replace(/_/g, " ")}</span>`));
+  document.getElementById("instHead").innerHTML = bits.join("");
+}
+
+function renderCards(r) {
+  const s = r.solvers, v = r.validation, ann = s.annealing;
+  const quality = v.approximation_ratio !== null && v.approximation_ratio !== undefined
+    ? { k: "approx. ratio", v: fmt(v.approximation_ratio, 4),
+        d: v.matched_exact ? "matched the exact optimum" : "vs exact optimum" }
+    : { k: "gap to lower bound", v: "≤ " + fmt(v.gap_to_bound_pct, 1) + "%",
+        d: "true optimality gap is ≤ this" };
+  const cards = [
+    { k: "annealing total cost", v: fmt(ann.total),
+      d: `fees ${fmt(ann.fee)} + congestion ${fmt(ann.congestion)}` },
+    { k: "savings vs greedy", v: fmt(v.savings_vs_greedy_pct, 1) + "%",
+      d: `greedy pays ${fmt(s.greedy.total)}` },
+    quality,
+    { k: "verdict", v: `<span class="${v.verdict === "PASS" ? "v-pass" : "v-review"}">${v.verdict}</span>`,
+      d: "annealing vs classical references" },
+    { k: "routes used", v: `${v.routes_used}/${r.n_routes}`,
+      d: `total volume ${fmt(r.total_volume, 0)} units` },
+    { k: "annealing runtime", v: fmt(ann.runtime_s, 2) + "s",
+      d: `${ann.n_restarts} restarts × ${ann.sweeps} sweeps` },
+  ];
+  document.getElementById("cards").innerHTML = cards.map(c =>
+    `<div class="card"><div class="k">${c.k}</div><div class="v">${c.v}</div>` +
+    `<div class="d">${c.d}</div></div>`).join("");
+}
+
+// ---------- charts ------------------------------------------------------------
+function renderCost(r) {
+  const present = SOLVERS.filter(s => r.solvers[s.key]);
+  const x = present.map(s => s.label.replace(" (", "<br>("));
+  const fees = present.map(s => r.solvers[s.key].fee);
+  const cong = present.map(s => r.solvers[s.key].congestion);
+  const totals = present.map(s => r.solvers[s.key].total);
+  const log = document.getElementById("logToggle").checked;
+  const lb = r.solvers.lower_bound.total;
+  const traces = [
+    { type: "bar", name: "fees", x, y: fees, marker: { color: present.map(s => s.color) },
+      hovertemplate: "fees: %{y:.2f}<extra></extra>" },
+    { type: "bar", name: "congestion", x, y: cong,
+      marker: { color: present.map(s => s.color), opacity: 0.45 },
+      hovertemplate: "congestion: %{y:.2f}<extra></extra>" },
+    { type: "scatter", mode: "text", x, y: totals.map(t => t * (log ? 1.15 : 1.03)),
+      text: totals.map(t => fmt(t)), textfont: { size: 11.5, color: "#334155" },
+      showlegend: false, hoverinfo: "skip" },
+  ];
+  Plotly.react("costPlot", traces, {
+    barmode: "stack", font: FONT, margin: MARGIN,
+    yaxis: { title: "total cost", type: log ? "log" : "linear", rangemode: "tozero" },
+    showlegend: false,
+    shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: lb, y1: lb,
+               line: { color: "#64748b", width: 1.6, dash: "dash" } }],
+    // Plotly reads annotation y as a log10 coordinate when the axis is log.
+    annotations: [{ xref: "paper", x: 1, y: log ? Math.log10(lb) : lb,
+                    yanchor: "bottom", xanchor: "right",
+                    text: "lower bound " + fmt(lb), showarrow: false,
+                    font: { size: 11, color: "#64748b" } }],
+  }, PLOT_CFG);
+}
+
+function renderConvergence(r) {
+  const traces = [];
+  const layout = {
+    font: FONT, margin: { ...MARGIN, t: 28, b: 45 },
+    xaxis: { title: "annealing sweep" },
+    yaxis: { title: "cost / energy" },
+    legend: { orientation: "h", y: -0.22 },
+  };
+  const ann = r.solvers.annealing;
+  const annX = ann.convergence.values.map((_, i) =>
+    Math.min(1 + i * ann.convergence.stride, ann.convergence.n_original));
+  traces.push({ type: "scatter", mode: "lines", name: "annealing best energy",
+                x: annX, y: ann.convergence.values,
+                line: { color: "#7c3aed", width: 2 } });
+  if (r.solvers.qaoa) {
+    const q = r.solvers.qaoa.convergence;
+    const qx = q.values.map((_, i) => Math.min(1 + i * q.stride, q.n_original));
+    traces.push({ type: "scatter", mode: "lines", name: "QAOA ⟨H⟩ (COBYLA iter, top axis)",
+                  x: qx, y: q.values, xaxis: "x2",
+                  line: { color: "#0ea5e9", width: 1.6 } });
+    layout.xaxis2 = { overlaying: "x", side: "top", title: { text: "QAOA iteration",
+                      font: { size: 11 } }, tickfont: { size: 10 } };
+  }
+  if (r.solvers.exact) {
+    traces.push({ type: "scatter", mode: "lines", name: "exact optimum",
+                  x: [annX[0], annX[annX.length - 1]],
+                  y: [r.solvers.exact.total, r.solvers.exact.total],
+                  line: { color: "#16a34a", width: 1.5, dash: "dash" } });
+  }
+  Plotly.react("convPlot", traces, layout, PLOT_CFG);
+}
+
+function renderLoads(r) {
+  const names = r.route_names;
+  const balance = r.total_volume / r.n_routes;
+  const traces = [
+    { type: "bar", name: "annealing", x: names, y: r.solvers.annealing.loads,
+      marker: { color: "#7c3aed" } },
+    { type: "bar", name: "greedy", x: names, y: r.solvers.greedy.loads,
+      marker: { color: "#dc2626", opacity: 0.45 } },
+  ];
+  Plotly.react("loadPlot", traces, {
+    barmode: "group", font: FONT, margin: { ...MARGIN, b: 75 },
+    xaxis: { title: "route", tickangle: r.n_routes > 12 ? -60 : 0,
+             tickfont: { size: r.n_routes > 40 ? 8 : 11 } },
+    yaxis: { title: "volume (units)" },
+    legend: { orientation: "h", y: 1.12 },
+    shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: balance, y1: balance,
+               line: { color: "#334155", width: 1.4, dash: "dash" } }],
+    annotations: [{ xref: "paper", x: 1, y: balance, yanchor: "bottom", xanchor: "right",
+                    text: "perfect balance " + fmt(balance, 1), showarrow: false,
+                    font: { size: 11, color: "#334155" } }],
+  }, PLOT_CFG);
+}
+
+function renderHeatmap(r) {
+  const panel = document.getElementById("heatPanel");
+  if (!r.fee_matrix) { panel.style.display = "none"; return; }
+  panel.style.display = "";
+  const annotate = r.n_vars <= 100;
+  Plotly.react("heatPlot", [{
+    type: "heatmap", z: r.fee_matrix, x: r.route_names,
+    y: r.fee_matrix.map((_, i) => "P" + i),
+    colorscale: "Viridis", reversescale: true,
+    colorbar: { title: { text: "fee", side: "right" }, thickness: 12 },
+    hovertemplate: "payment %{y} via %{x}: fee %{z:.2f}<extra></extra>",
+    ...(annotate ? { texttemplate: "%{z:.2f}", textfont: { size: 10 } } : {}),
+  }], {
+    font: FONT, margin: { ...MARGIN, b: 70 },
+    xaxis: { tickangle: r.n_routes > 12 ? -60 : 0,
+             tickfont: { size: r.n_routes > 40 ? 8 : 11 } },
+    yaxis: { autorange: "reversed",
+             tickfont: { size: r.n_payments > 40 ? 8 : 11 } },
+  }, PLOT_CFG);
+}
+
+function renderHistogram(r) {
+  const panel = document.getElementById("histPanel");
+  const q = r.solvers.qaoa;
+  if (!q || !q.sampled_costs || q.sampled_costs.length === 0) {
+    panel.style.display = "none"; return;
+  }
+  panel.style.display = "";
+  const shapes = [], annotations = [];
+  const mark = (val, color, label) => {
+    shapes.push({ type: "line", yref: "paper", x0: val, x1: val, y0: 0, y1: 1,
+                  line: { color, width: 1.8, dash: "dash" } });
+    annotations.push({ x: val, yref: "paper", y: 1, yanchor: "bottom",
+                       text: label, showarrow: false, font: { size: 10.5, color } });
+  };
+  if (r.solvers.exact) mark(r.solvers.exact.total, "#16a34a", "exact");
+  mark(q.total, "#0ea5e9", "QAOA best");
+  Plotly.react("histPlot", [{
+    type: "histogram", x: q.sampled_costs, nbinsx: 40,
+    marker: { color: "#0ea5e9", opacity: 0.75 },
+    hovertemplate: "cost %{x}<br>%{y} samples<extra></extra>",
+  }], {
+    font: FONT, margin: { ...MARGIN, t: 24 },
+    xaxis: { title: "total cost of sampled routing" },
+    yaxis: { title: `samples (${q.n_feasible_samples} feasible of ${q.shots})` },
+    shapes, annotations,
+  }, PLOT_CFG);
+}
+
+function renderCross() {
+  const sorted = [...instances].sort((a, b) =>
+    a.tier === b.tier ? a.instance_id.localeCompare(b.instance_id)
+                      : a.tier.localeCompare(b.tier));
+  Plotly.react("crossPlot", [{
+    type: "bar",
+    x: sorted.map(r => r.instance_id),
+    y: sorted.map(r => r.validation.savings_vs_greedy_pct),
+    marker: { color: sorted.map(r => TIER_COLORS[r.tier] || "#64748b"),
+              opacity: sorted.map(r => r.instance_id === current ? 1 : 0.65),
+              line: { width: sorted.map(r => r.instance_id === current ? 2 : 0),
+                      color: "#1e293b" } },
+    hovertemplate: "%{x}<br>savings vs greedy: %{y:.1f}%<extra></extra>",
+  }], {
+    font: FONT, margin: { ...MARGIN, b: 130 },
+    xaxis: { tickangle: -65, tickfont: { size: 9 } },
+    yaxis: { title: "savings vs greedy (%)" },
+  }, PLOT_CFG);
+  // Plotly .on() appends listeners -- wire the click handler exactly once.
+  const el = document.getElementById("crossPlot");
+  if (!el.dataset.clickWired) {
+    el.dataset.clickWired = "1";
+    el.on("plotly_click", ev => select(ev.points[0].x));
+  }
+}
+
+// ---------- wiring ------------------------------------------------------------
+function select(id) {
+  if (!byId[id]) return;
+  current = id;
+  history.replaceState(null, "", "#" + encodeURIComponent(id));
+  document.getElementById("picker").value = id;
+  document.querySelectorAll("#overview tbody tr").forEach(tr =>
+    tr.classList.toggle("sel", tr.dataset.id === id));
+  const r = byId[id];
+  renderInstHead(r); renderCards(r); renderCost(r); renderConvergence(r);
+  renderLoads(r); renderHeatmap(r); renderHistogram(r); renderCross();
+}
+
+document.getElementById("logToggle").onchange = () => renderCost(byId[current]);
+
+window.addEventListener("hashchange", () => {
+  const id = decodeURIComponent(location.hash.replace(/^#/, ""));
+  if (id && id !== current) select(id);
+});
+
+document.getElementById("footer").innerHTML =
+  `Benchmarked ${RESULTS.generated_utc} · annealing seed ${RESULTS.config.annealing_seed}, ` +
+  `QAOA seed ${RESULTS.config.qaoa_seed}` +
+  (RESULTS.skipped_invalid.length
+    ? ` · loader correctly rejected: ${RESULTS.skipped_invalid.map(s => s.instance_id).join(", ")}`
+    : "");
+
+renderChips(); renderPicker(); renderOverview(); select(current);
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "instance_id": "edge-e2-flatroutes_8x4_seed42",
+  "tier": "edge",
+  "n_payments": 8,
+  "n_routes": 4,
+  "lambda_mode": "auto",
+  "lambda_value": 0.08443298969072165,
+  "seed": 42,
+  "generator_version": "2.0.0",
+  "created_utc": "2026-07-02T08:47:47Z",
+  "edge_case": "E2_flat_routes"
+}

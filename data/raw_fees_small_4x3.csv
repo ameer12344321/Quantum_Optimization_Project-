@@ -1,0 +1,5 @@
+payment_id,volume,fee_RouteA,fee_RouteB,fee_RouteC
+P0,5,1.16,1.96,3.22
+P1,4,1.12,1.76,3.29
+P2,3,1.16,2.17,2.78
+P3,5,0.97,1.92,3.26

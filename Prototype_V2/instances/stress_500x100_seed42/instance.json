@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "instance_id": "stress_500x100_seed42",
+  "tier": "stress",
+  "n_payments": 500,
+  "n_routes": 100,
+  "lambda_mode": "auto",
+  "lambda_value": 0.027381932658089244,
+  "seed": 42,
+  "generator_version": "2.0.0",
+  "created_utc": "2026-07-02T08:47:47Z"
+}

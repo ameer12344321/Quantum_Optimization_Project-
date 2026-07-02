@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "instance_id": "exact_9x4_seed102",
+  "tier": "exact",
+  "n_payments": 9,
+  "n_routes": 4,
+  "lambda_mode": "auto",
+  "lambda_value": 0.05085953878406709,
+  "seed": 102,
+  "generator_version": "2.0.0",
+  "created_utc": "2026-07-02T08:47:47Z"
+}
